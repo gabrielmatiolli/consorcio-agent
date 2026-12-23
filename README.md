@@ -4,16 +4,9 @@ An agent that simulates Brazilian consortium plans (*consórcio*), looks up the 
 
 The tools live in an MCP server written in C#/.NET. The agent is a LangGraph graph in Python running a local model (qwen2.5:7b through Ollama), traced with a self-hosted Langfuse. Proposals are fictitious: registering one writes a row to a local SQLite file.
 
-```
-Você: Registre uma proposta para Ana Teste: 80 mil reais, 60 meses, taxa de 15%.
+![A terminal chat: the agent asks to register a proposal with a 15% fee, the person refuses because the fee is high, asks again with 12%, approves, and the agent confirms the registration](docs/demo.gif)
 
-O agente quer executar register_proposal:
-{ "adminFeePercent": 15, "customerName": "Ana Teste", "credit": 80000, "months": 60 }
-Aprovar? [s/N] n
-Motivo (opcional): Mudei de ideia.
-
-Agente: A proposta não foi registrada. Motivo informado: Mudei de ideia. Se quiser, me diga o que mudar e eu preparo outra.
-```
+*A real conversation with the local model, redrawn as a terminal. Its waiting time is cut: the whole conversation took 70 s on a 4 GB GPU.*
 
 ## How it works
 
