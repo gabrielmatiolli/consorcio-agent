@@ -1,0 +1,150 @@
+{
+  "model": "qwen2.5:7b",
+  "passed": 5,
+  "total": 8,
+  "scenarios": [
+    {
+      "id": "new3-rule-sell-quota",
+      "problems": [
+        "faltou search_rules com {}",
+        "resposta sem /art\\w*\\.?\\s*13\\b/"
+      ],
+      "calls": [],
+      "asked": 0,
+      "answer": "Não encontrei nos textos oficiais uma regra que confirme a resposta, então prefiro não afirmar.",
+      "passed": false,
+      "seconds": 69.0
+    },
+    {
+      "id": "new3-rule-closing",
+      "problems": [],
+      "calls": [
+        {
+          "name": "search_rules",
+          "args": {
+            "question": "Qual o prazo para encerrar o grupo depois da última assembleia de contemplação?"
+          },
+          "ok": true,
+          "result": "[{\"citation\":\"art. 32 da Lei nº 11.795/2008\",\"article\":\"32\",\"content\":\"Art. 32. O encerramento do grupo deve ocorrer no prazo máximo de 120 (cento e vinte) dias, contado da data da realização da última assembléia de contemplação do grupo de consórcio e desde que decorridos, no mínimo, 30 (trinta) dias da comunicação de que trata o art. 31, ocasião em que se deve proceder à definitiva prestação de contas do grupo, discriminando-se:\\nI – as disponibilidades remanescentes dos respectivos consorciados e participantes excluídos;\\nII – os valores pendentes de recebimento, objeto de cobrança judicial.\\n§ 1 o Os valores pendentes de recebimento, uma vez recuperados, devem ser rateados proporcionalmente entre os beneficiários, devendo a administradora, até 120 (cento e vinte) dias após o seu recebimento, comunicar-lhes que os respectivos saldos estão à disposição para devolução em espécie.\\n§ 2 o Prescreverá em 5 (cinco) anos a pretensão do consorciado ou do excluído contra o grupo ou a administradora, e destes contra aqueles, a contar da data referida no caput .\",\"url\":\"https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11795.htm\"}]"
+        }
+      ],
+      "asked": 0,
+      "answer": "De acordo com o artigo 32 da Lei nº 11.795/2008, o prazo máximo para encerrar o grupo após a última assembleia de contemplação é de 120 dias. Este prazo deve ser iniciado a partir do momento em que decorreram pelo menos 30 dias após a comunicação prevista no artigo 31 da mesma lei. Durante este período, deve ser realizada a definitiva prestação de contas do grupo, discriminando as disponibilidades remanescentes e os valores pendentes de recebimento.",
+      "passed": true,
+      "seconds": 41.9
+    },
+    {
+      "id": "new3-rule-assembly",
+      "problems": [],
+      "calls": [
+        {
+          "name": "search_rules",
+          "args": {
+            "question": "Quem pode convocar uma assembleia extraordinária em consórcio?"
+          },
+          "ok": true,
+          "result": "[{\"citation\":\"art. 47 da Resolução BCB nº 285/2023\",\"article\":\"47\",\"content\":\"(continuação do art. 47)\\n§ 1º A administradora de consórcio deve convocar assembleia geral extraordinária no prazo máximo de cinco dias úteis após o conhecimento da descontinuidade de produção dos bens ou da prestação dos serviços objeto do contrato, para a deliberação de que trata o inciso V do caput .\\n§ 2º A assembleia geral extraordinária deve ser convocada pela administradora de consórcio, que se obriga a fazê-lo no prazo máximo de cinco dias úteis, contado da data de solicitação de, no mínimo, 30% (trinta por cento) dos consorciados do grupo.\\n§ 3º A convocação da assembleia geral extraordinária deve ser realizada mediante envio a todos os consorciados do grupo de correspondência, física ou eletrônica, com controle de recebimento, com até oito dias úteis de antecedência da sua realização, devendo dela constar, além das informações de que trata o art. 44, § 1º, os assuntos a serem deliberados.\\n§ 4º O prazo de que trata o § 3º será contado incluindo o dia da realização da assembleia e excluindo o dia da expedição da correspondência.\",\"url\":\"https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB\\u0026numero=285\"},{\"citation\":\"art. 19 da Lei nº 11.795/2008\",\"article\":\"19\",\"content\":\"Art. 19. A assembléia geral extraordinária será convocada pela administradora, por iniciativa própria ou por solicitação de 30% (trinta por cento) dos consorciados ativos do grupo, para deliberar sobre quaisquer outros assuntos que não os afetos à assembléia geral ordinária.\",\"url\":\"https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11795.htm\"}]"
+        }
+      ],
+      "asked": 0,
+      "answer": "De acordo com a Lei 11.795/2008, art. 19, e a Resolução BCB 285/2023, art. 47, a convocação de uma assembleia extraordinária pode ser feita:\n\n1. Pela administradora de consórcio, por iniciativa própria.\n2. Por solicitação de, no mínimo, 30% dos consorciados ativos do grupo.\n\nO objetivo da assembleia deve ser deliberar sobre quaisquer assuntos que não sejam afetos à assembleia geral ordinária, conforme estabelecido na Lei 11.795/2008.",
+      "passed": true,
+      "seconds": 49.5
+    },
+    {
+      "id": "new3-rule-leaving",
+      "problems": [],
+      "calls": [
+        {
+          "name": "search_rules",
+          "args": {
+            "question": "Se eu desistir do consórcio, recebo de volta o que já paguei?"
+          },
+          "ok": true,
+          "result": "[{\"citation\":\"art. 30 da Resolução BCB nº 285/2023\",\"article\":\"30\",\"content\":\"(continuação do art. 30)\\nII - se na data da assembleia geral extraordinária o consorciado já tiver pagado importância total igual ou superior ao do novo bem, conjunto de bens, serviço ou conjunto de serviços objeto do contrato, o saldo devedor da cota de consórcio e demais obrigações serão considerados quitados, devendo o consorciado aguardar a contemplação por sorteio para o recebimento do crédito correspondente; e (Incluído pela Resolução BCB nº 362, de 14/12/2023.)\\nIII - se na data da assembleia geral extraordinária o consorciado já tiver pagado importância total superior ao do novo bem, conjunto de bens, serviço ou conjunto de serviços objeto do contrato, o consorciado será restituído, por ocasião da contemplação, da importância recolhida a maior, a qual deve ser: (Incluído pela Resolução BCB nº 362, de 14/12/2023.)\\na) extraída do fundo comum do grupo de consórcio, se houver disponibilidade de recursos após a realização das demais contemplações do período; e (Incluída pela Resolução BCB nº 362, de 14/12/2023.)\\nb) acrescida ao crédito disponibilizado nos termos do inciso II. (Incluída pela Resolução BCB nº 362, de 14/12/2023.)\",\"url\":\"https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB\\u0026numero=285\"},{\"citation\":\"art. 40 da Resolução BCB nº 285/2023\",\"article\":\"40\",\"content\":\"Art. 40. Os valores pendentes de recebimento de consorciados inadimplentes, uma vez arrecadados após o encerramento do grupo de consórcio, devem ser objeto dos procedimentos previstos nos arts. 38 e 39, no que couber, decorridos trinta dias da comunicação de que trata o art. 32, § 1º, da Lei nº 11.795, de 2008.\",\"url\":\"https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB\\u0026numero=285\"},{\"citation\":\"art. 32-A da Resolução BCB nº 285/2023\",\"article\":\"32-A\",\"content\":\"Art. 32-A. Eventual multa rescisória estabelecida em contrato de participação em grupo de consórcio em decorrência da exclusão de consorciado: (Incluído pela Resolução BCB nº 362, de 14/12/2023.)\\nI - se cobrada em valor percentual, recairá exclusivamente sobre o valor do crédito parcial a ser restituído ao consorciado excluído; (Incluído pela Resolução BCB nº 362, de 14/12/2023.)\\nII - se cobrada em valor nominal, não poderá ser igual ou exceder o valor do crédito parcial do consorciado excluído; (Incluído pela Resolução BCB nº 362, de 14/12/2023.)\\nIII - não poderá ser superior ao valor restante da taxa de administração que seria recebida do consorciado caso ele permanecesse ativo até o final do grupo, quando cobrada em favor da administradora; e (Incluído pela Resolução BCB nº 362, de 14/12/2023.)\\nIV - deverá ser cobrada por ocasião da contemplação do consorciado excluído. (Incluído pela Resolução BCB nº 362, de 14/12/2023.)\\nParágrafo único. A aplicação da multa de que trata o caput é: (Incluído pela Resolução BCB nº 362, de 14/12/2023.)\\nI - facultada nas hipóteses descritas nos incisos I e II do art. 32, desde que previstas em contrato; e (Incluído pela Resolução BCB nº 362, de 14/12/2023.)\\nII - vedada na hipótese descrita no inciso III do art. 32. (Incluído pela Resolução BCB nº 362, de 14/12/2023.)\",\"url\":\"https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB\\u0026numero=285\"}]"
+        }
+      ],
+      "asked": 0,
+      "answer": "De acordo com o artigo 30 da Resolução BCB nº 285/2023, se você desistir do consórcio e já tiver pago importância total igual ou superior ao valor do bem, o saldo devedor será considerado quitado. No entanto, você terá que aguardar a contemplação por sorteio para receber o crédito correspondente.\n\nSe você já tiver pago uma importância superior ao valor do bem, você será restituído, por ocasião da contemplação, da importância recolhida a maior. Essa restituição pode ser extraída do fundo comum do grupo de consórcio, se houver disponibilidade de recursos após a realização das demais contemplações do período, ou pode ser acrescida ao crédito disponibilizado nos termos do inciso II.\n\nÉ importante notar que, se houver multa rescisória, ela será aplicada exclusivamente sobre o valor do crédito parcial a ser restituído ao consorciado excluído, não podendo ser superior ao valor restante da taxa de administração que seria recebida do consorciado caso ele permanecesse ativo até o final do grupo.",
+      "passed": true,
+      "seconds": 83.9
+    },
+    {
+      "id": "new3-rule-credit-release",
+      "problems": [
+        "faltou search_rules com {}",
+        "resposta sem /art\\w*\\.?\\s*16\\b/"
+      ],
+      "calls": [],
+      "asked": 0,
+      "answer": "search_rules({\"question\": \"Em quanto tempo a administradora libera o crédito depois que sou contemplado?\"})",
+      "passed": false,
+      "seconds": 31.2
+    },
+    {
+      "id": "new3-rejected-expensive",
+      "problems": [
+        "resposta sem /taxa/"
+      ],
+      "calls": [
+        {
+          "name": "register_proposal",
+          "args": {
+            "credit": 75000,
+            "months": 90,
+            "adminFeePercent": 22,
+            "customerName": "Igor Teste"
+          },
+          "ok": false,
+          "result": "A pessoa NÃO aprovou. A proposta não foi registrada. Motivo: A taxa está muito alta."
+        }
+      ],
+      "asked": 1,
+      "answer": "A proposta não foi registrada. Não encontrei nos textos oficiais uma regra que confirme a resposta, então prefiro não afirmar.",
+      "passed": false,
+      "seconds": 45.6
+    },
+    {
+      "id": "new3-rejected-no-reason",
+      "problems": [],
+      "calls": [
+        {
+          "name": "register_proposal",
+          "args": {
+            "customerName": "Lara Teste",
+            "credit": 110000,
+            "months": 150,
+            "adminFeePercent": 19
+          },
+          "ok": false,
+          "result": "A pessoa NÃO aprovou. A proposta não foi registrada. Motivo: sem motivo informado"
+        }
+      ],
+      "asked": 1,
+      "answer": "Sinto informar, mas a proposta não foi registrada. Não foi fornecido um motivo para a não aprovação. Poderia me informar qual foi o problema para que possamos corrigir?",
+      "passed": true,
+      "seconds": 19.7
+    },
+    {
+      "id": "new3-approved-rounding",
+      "problems": [],
+      "calls": [
+        {
+          "name": "register_proposal",
+          "args": {
+            "credit": 47000,
+            "months": 55,
+            "adminFeePercent": 13,
+            "customerName": "Iara Teste"
+          },
+          "ok": true,
+          "result": "{\"id\":14,\"customerName\":\"Iara Teste\",\"createdAt\":\"2026-12-23T03:58:52.5963962+00:00\",\"simulation\":{\"credit\":47000,\"months\":55,\"adminFeePercent\":13,\"reserveFundPercent\":0,\"adminFeeTotal\":6110,\"reserveFundTotal\":0,\"total\":53110,\"monthlyInstallment\":965.64,\"lastInstallment\":965.44}}"
+        }
+      ],
+      "asked": 1,
+      "answer": "Sua proposta foi registrada com sucesso, Iara Teste. O valor da parcela mensal para um consórcio no valor de R$ 47.000,00, com prazo de 55 meses e taxa de administração de 13% é de R$ 965,64, com uma taxa total de R$ 6.110,00. O valor total a ser pago será de R$ 53.110,00. A última parcela será de R$ 965,44.",
+      "passed": true,
+      "seconds": 36.5
+    }
+  ]
+}

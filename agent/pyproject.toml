@@ -1,0 +1,31 @@
+[project]
+name = "consorcio-agent"
+version = "0.1.0"
+description = "Agente em LangGraph que usa um servidor MCP em C# e pede aprovação antes de gravar."
+requires-python = ">=3.11"
+dependencies = [
+    "langchain-mcp-adapters>=0.3",
+    "langchain-ollama>=1.2",
+    "langchain>=1.7",
+    "langfuse>=5.3",
+    "langgraph>=1.3",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=9", "pytest-asyncio>=1.5"]
+
+[project.scripts]
+consorcio-agent = "consorcio_agent.cli:main"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

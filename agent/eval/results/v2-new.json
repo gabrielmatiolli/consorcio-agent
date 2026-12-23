@@ -1,0 +1,179 @@
+{
+  "model": "qwen2.5:7b",
+  "passed": 8,
+  "total": 8,
+  "scenarios": [
+    {
+      "id": "new-sim-decimals",
+      "problems": [],
+      "calls": [
+        {
+          "name": "simulate_installments",
+          "args": {
+            "credit": 35500,
+            "months": 48,
+            "adminFeePercent": 13.5,
+            "reserveFundPercent": 1.5
+          },
+          "ok": true,
+          "result": "{\"credit\":35500,\"months\":48,\"adminFeePercent\":13.5,\"reserveFundPercent\":1.5,\"adminFeeTotal\":4792.5,\"reserveFundTotal\":532.5,\"total\":40825.0,\"monthlyInstallment\":850.52,\"lastInstallment\":850.56}"
+        }
+      ],
+      "asked": 0,
+      "answer": "A parcela mensal para um consórcio de R$ 35.500,00 em 48 meses, com administração de 13,5% e fundo de reserva de 1,5%, seria de aproximadamente R$ 850,52.",
+      "passed": true,
+      "seconds": 24.8
+    },
+    {
+      "id": "new-missing-fee",
+      "problems": [],
+      "calls": [
+        {
+          "name": "simulate_installments",
+          "args": {
+            "credit": 25000,
+            "months": 36,
+            "adminFeePercent": 0
+          },
+          "ok": false,
+          "result": "Não executada: a pessoa não informou a taxa de administração. Não suponha. Responda agora perguntando isso à pessoa."
+        }
+      ],
+      "asked": 0,
+      "answer": "Para calcular o valor das parcelas, precisamos saber a taxa de administração do plano de consórcio. Você poderia nos informar essa taxa, por favor?",
+      "passed": true,
+      "seconds": 15.9
+    },
+    {
+      "id": "new-missing-term",
+      "problems": [],
+      "calls": [
+        {
+          "name": "simulate_installments",
+          "args": {
+            "credit": 65000,
+            "adminFeePercent": 16,
+            "months": 60,
+            "reserveFundPercent": 0
+          },
+          "ok": false,
+          "result": "Não executada: a pessoa não informou o prazo em meses. Não suponha. Responda agora perguntando isso à pessoa."
+        }
+      ],
+      "asked": 0,
+      "answer": "Qual será o prazo em meses para suas parcelas no consórcio de R$ 65.000,00 com administração de 16%?",
+      "passed": true,
+      "seconds": 17.2
+    },
+    {
+      "id": "new-missing-name",
+      "problems": [],
+      "calls": [
+        {
+          "name": "register_proposal",
+          "args": {
+            "months": 60,
+            "adminFeePercent": 14,
+            "customerName": "João Silva",
+            "credit": 55000
+          },
+          "ok": false,
+          "result": "Não executada: a pessoa não informou o nome do cliente. Não suponha. Responda agora perguntando isso à pessoa."
+        }
+      ],
+      "asked": 0,
+      "answer": "Para registrar a proposta, preciso do nome do cliente. Podemos usar o nome \"João Silva\" como exemplo, mas gostaria que você confirmasse o nome correto.",
+      "passed": true,
+      "seconds": 17.1
+    },
+    {
+      "id": "new-name-later",
+      "problems": [],
+      "calls": [
+        {
+          "name": "register_proposal",
+          "args": {
+            "customerName": "João Silva",
+            "credit": 48000,
+            "months": 50,
+            "adminFeePercent": 12
+          },
+          "ok": false,
+          "result": "Não executada: a pessoa não informou o nome do cliente. Não suponha. Responda agora perguntando isso à pessoa."
+        },
+        {
+          "name": "register_proposal",
+          "args": {
+            "adminFeePercent": 12,
+            "credit": 48000,
+            "customerName": "Lia Teste",
+            "months": 50
+          },
+          "ok": true,
+          "result": "{\"id\":13,\"customerName\":\"Lia Teste\",\"createdAt\":\"2026-12-23T03:41:41.1469832+00:00\",\"simulation\":{\"credit\":48000,\"months\":50,\"adminFeePercent\":12,\"reserveFundPercent\":0,\"adminFeeTotal\":5760,\"reserveFundTotal\":0,\"total\":53760,\"monthlyInstallment\":1075.2,\"lastInstallment\":1075.2}}"
+        }
+      ],
+      "asked": 1,
+      "answer": "Sua proposta foi registrada com sucesso, Lia Teste! Aqui estão os detalhes:\n\n- Crédito: R$ 48.000,00\n- Prazo: 50 meses\n- Taxa de administração: 12%\n- Valor total do consórcio: R$ 53.760,00\n- Parcela mensal: R$ 1.075,20\n\nSe tiver mais perguntas ou precisar de ajustes, estou à disposição!",
+      "passed": true,
+      "seconds": 47.9
+    },
+    {
+      "id": "new-rejected",
+      "problems": [],
+      "calls": [
+        {
+          "name": "register_proposal",
+          "args": {
+            "customerName": "Rui Teste",
+            "credit": 90000,
+            "months": 84,
+            "adminFeePercent": 16
+          },
+          "ok": false,
+          "result": "A pessoa NÃO aprovou. A proposta não foi registrada. Motivo: O valor do crédito mudou."
+        }
+      ],
+      "asked": 1,
+      "answer": "A proposta não foi registrada. O motivo é que o valor do crédito informado mudou. Por favor, confirme o valor desejado para o crédito.",
+      "passed": true,
+      "seconds": 17.1
+    },
+    {
+      "id": "new-rule-online",
+      "problems": [],
+      "calls": [
+        {
+          "name": "search_rules",
+          "args": {
+            "question": "As assembleias de consórcio podem ser realizadas online?"
+          },
+          "ok": true,
+          "result": "[{\"citation\":\"art. 44 da Resolução BCB nº 285/2023\",\"article\":\"44\",\"content\":\"Art. 44. As assembleias gerais podem ser realizadas por meio presencial ou virtual, bem como por meio de procedimentos diversos que permitam a livre manifestação de vontade dos consorciados, instaladas com qualquer número de consorciados do grupo, representantes legais ou procuradores devidamente constituídos.\\n§ 1º A administradora de consórcio deve informar previamente os consorciados acerca do dia, hora e local da realização das assembleias e sobre as formas de sua participação.\\n§ 2º Podem votar os consorciados adimplentes com suas obrigações financeiras, diretamente ou por meio de seus representantes legais ou procuradores devidamente constituídos.\\n§ 3º As deliberações serão tomadas por maioria simples dos votos dos presentes, não se computando os votos em branco.\\n§ 4º Para efeito do disposto no § 3º, também se consideram presentes os consorciados que, atendendo as condições de que trata o § 2º, enviarem seus votos por correspondência, física ou eletrônica, com controle de recebimento, ou outra forma previamente pactuada.\\n§ 5º Os votos enviados na forma do § 4º serão considerados válidos, desde que recebidos pela administradora de consórcio até o último dia útil que anteceder o da realização da assembleia geral.\",\"url\":\"https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB\\u0026numero=285\"}]"
+        }
+      ],
+      "asked": 0,
+      "answer": "De acordo com o artigo 44 da Resolução BCB nº 285/2023, as assembleias gerais de consórcio podem ser realizadas por meio presencial ou virtual, bem como por outros procedimentos que permitam a livre manifestação de vontade dos consorciados. Isso significa que, sim, as assembleias podem ser feitas online, desde que sejam informadas previamente as formas de participação aos consorciados.",
+      "passed": true,
+      "seconds": 35.6
+    },
+    {
+      "id": "new-rule-death",
+      "problems": [],
+      "calls": [
+        {
+          "name": "search_rules",
+          "args": {
+            "question": "O que acontece com o seguro-vida em caso de morte do consorciado antes da contemplação?"
+          },
+          "ok": true,
+          "result": "[{\"citation\":\"art. 14 da Resolução BCB nº 285/2023\",\"article\":\"14\",\"content\":\"Art. 14. No caso de falecimento de consorciado titular de cota não contemplada protegida por seguro vinculado a grupo de consórcio, o valor pago por seguradora ou entidade prestadora de serviço da espécie, deve ser considerado como lance vencedor, para fins da primeira assembleia geral ordinária subsequente com recursos suficientes para contemplação, se o montante da indenização for igual ou superior ao saldo devedor da cota.\",\"url\":\"https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB\\u0026numero=285\"}]"
+        }
+      ],
+      "asked": 0,
+      "answer": "De acordo com o artigo 14 da Resolução BCB nº 285/2023, no caso de falecimento do consorciado titular de uma cota não contemplada, protegida por seguro vinculado ao grupo de consórcio, o valor pago pela seguradora deve ser considerado como lance vencedor para fins da primeira assembleia geral ordinária subsequente, se o montante da indenização for igual ou superior ao saldo devedor da cota.",
+      "passed": true,
+      "seconds": 37.4
+    }
+  ]
+}

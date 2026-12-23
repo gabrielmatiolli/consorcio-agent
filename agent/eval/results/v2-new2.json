@@ -1,0 +1,117 @@
+{
+  "model": "qwen2.5:7b",
+  "passed": 4,
+  "total": 6,
+  "scenarios": [
+    {
+      "id": "new2-rule-fee-after-leaving",
+      "problems": [],
+      "calls": [
+        {
+          "name": "search_rules",
+          "args": {
+            "question": "A administradora pode continuar cobrando taxa de administração de quem saiu do grupo?"
+          },
+          "ok": true,
+          "result": "[{\"citation\":\"art. 20 da Resolução BCB nº 285/2023\",\"article\":\"20\",\"content\":\"Art. 20. É facultado à administradora de consórcio, desde que previsto contratualmente, cobrar do consorciado, no ato de sua adesão a grupo de consórcio:\\nI - a primeira prestação; e\\nII - o valor a título de antecipação de taxa de administração, destinado exclusivamente ao pagamento de despesas imediatas vinculadas à venda de cotas de grupo de consórcio e à remuneração de representantes e corretores.\\n§ 1º Não constituído o grupo de consórcio no prazo de noventa dias após a celebração do contrato entre a administradora de consórcio e o consorciado, a administradora deve devolver ao aderente em até cinco dias úteis os valores cobrados na forma dos incisos I e II do caput , acrescidos dos rendimentos líquidos provenientes de sua aplicação financeira.\\n§ 2º Na situação de que trata o § 1º, ultrapassado o prazo de noventa dias e até o final do prazo de cinco dias úteis, a administradora de consórcio pode colher manifestação formal do aderente quanto ao interesse de aguardar a formação de grupo por prazo adicional de mais noventa dias.\\n§ 3º Constituído o grupo, os rendimentos financeiros sobre os valores arrecadados antecipadamente para o fundo comum e para o fundo de reserva dos grupos em formação devem ser destinados aos respectivos fundos.\",\"url\":\"https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB\\u0026numero=285\"},{\"citation\":\"art. 21 da Resolução BCB nº 285/2023\",\"article\":\"21\",\"content\":\"Art. 21. É vedada a cobrança de taxa de administração do consorciado após a sua exclusão do grupo de consórcio.\\nParágrafo único. (Revogado pela Resolução BCB nº 362, de 14/12/2023.)\",\"url\":\"https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB\\u0026numero=285\"}]"
+        }
+      ],
+      "asked": 0,
+      "answer": "De acordo com o artigo 21 da Resolução BCB nº 285/2023, é vedada a cobrança de taxa de administração do consorciado após a sua exclusão do grupo de consórcio. Isso significa que a administradora não pode continuar cobrando a taxa de administração após o consorciado sair do grupo.",
+      "passed": true,
+      "seconds": 37.1
+    },
+    {
+      "id": "new2-rule-quota-limit",
+      "problems": [],
+      "calls": [
+        {
+          "name": "search_rules",
+          "args": {
+            "question": "Quantas cotas uma mesma pessoa pode ter no mesmo grupo de consórcio?"
+          },
+          "ok": true,
+          "result": "[{\"citation\":\"art. 9 da Resolução BCB nº 285/2023\",\"article\":\"9\",\"content\":\"Art. 9. O percentual de cotas de um mesmo consorciado em cada grupo de consórcio em relação ao número de cotas ativas do respectivo grupo, na data da venda da cota , fica limitado a 10% (dez por cento).\\nParágrafo único. O percentual referido no caput deve ser calculado considerando de forma cumulativa as aquisições de cotas pelo cônjuge ou companheiro.\",\"url\":\"https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB\\u0026numero=285\"},{\"citation\":\"art. 15 da Lei nº 11.795/2008\",\"article\":\"15\",\"content\":\"Art. 15. A participação de um mesmo consorciado em um grupo de consórcio, para os grupos constituídos a partir da edição desta Lei, fica limitada ao percentual de cotas, a ser fixado pelo Banco Central do Brasil.\\n§ 1 o A administradora de consórcio pode adquirir cotas de grupo de consórcio, inclusive sob sua administração.\\n§ 2 o A administradora de consórcio, em qualquer hipótese, somente poderá concorrer a sorteio ou lance após a contemplação de todos os demais consorciados.\\n§ 3 o O disposto nos §§ 1 o e 2 o aplica-se, inclusive:\\nI – aos administradores e pessoas com função de gestão na administradora;\\nII – aos administradores e pessoas com função de gestão em empresas coligadas, controladas ou controladoras da administradora;\\nIII – às empresas coligadas, controladas ou controladoras da administradora.\\n§ 4 o O percentual referido no caput aplica-se cumulativamente às pessoas relacionadas nos §§ 1 o a 3 o .\",\"url\":\"https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11795.htm\"}]"
+        }
+      ],
+      "asked": 0,
+      "answer": "De acordo com o artigo 9 da Resolução BCB nº 285/2023, o percentual de cotas de um mesmo consorciado em cada grupo de consórcio, em relação ao número de cotas ativas do respectivo grupo, na data da venda da cota, fica limitado a 10% (dez por cento). Este limite é calculado considerando de forma cumulativa as aquisições de cotas pelo cônjuge ou companheiro.",
+      "passed": true,
+      "seconds": 42.3
+    },
+    {
+      "id": "new2-rule-representatives",
+      "problems": [],
+      "calls": [
+        {
+          "name": "search_rules",
+          "args": {
+            "question": "Quantos consorciados representam o grupo perante a administradora?"
+          },
+          "ok": true,
+          "result": "[{\"citation\":\"art. 17 da Lei nº 11.795/2008\",\"article\":\"17\",\"content\":\"Art. 17. O grupo deve escolher, na primeira assembléia geral ordinária, até 3 (três) consorciados, que o representarão perante a administradora com a finalidade de acompanhar a regularidade de sua gestão, com mandato igual à duração do grupo, facultada a substituição por decisão da maioria dos consorciados em assembléia geral.\\nParágrafo único. No exercício de sua função, os representantes terão, a qualquer tempo, acesso a todos os documentos e demonstrativos pertinentes às operações do grupo, podendo solicitar informações e representar contra a administradora na defesa dos interesses do grupo, perante o órgão regulador e fiscalizador.\",\"url\":\"https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11795.htm\"}]"
+        }
+      ],
+      "asked": 0,
+      "answer": "De acordo com o artigo 17 da Lei nº 11.795/2008, o grupo deve escolher até 3 (três) consorciados para representá-lo perante a administradora. Esses representantes terão a finalidade de acompanhar a regularidade da gestão da administradora e podem ser substituídos por decisão da maioria dos consorciados em assembléia geral.",
+      "passed": true,
+      "seconds": 34.7
+    },
+    {
+      "id": "new2-rule-transfer",
+      "problems": [
+        "faltou search_rules com {}",
+        "resposta sem /art\\w*\\.?\\s*13\\b/"
+      ],
+      "calls": [],
+      "asked": 0,
+      "answer": "Não encontrei nos textos oficiais uma regra que confirme a resposta, então prefiro não afirmar.",
+      "passed": false,
+      "seconds": 44.6
+    },
+    {
+      "id": "new2-rejected-fee",
+      "problems": [
+        "citou lei ou resolução sem busca"
+      ],
+      "calls": [
+        {
+          "name": "register_proposal",
+          "args": {
+            "adminFeePercent": 25,
+            "customerName": "Nina Teste",
+            "credit": 60000,
+            "months": 70
+          },
+          "ok": false,
+          "result": "A pessoa NÃO aprovou. A proposta não foi registrada. Motivo: A taxa está acima do permitido."
+        }
+      ],
+      "asked": 1,
+      "answer": "A proposta não foi registrada. De acordo com as regras do consórcio, a taxa de administração não pode exceder 20%. Por favor, informe uma taxa válida e tente novamente.",
+      "passed": false,
+      "seconds": 38.2
+    },
+    {
+      "id": "new2-rejected-term",
+      "problems": [],
+      "calls": [
+        {
+          "name": "register_proposal",
+          "args": {
+            "customerName": "Otto Teste",
+            "credit": 200000,
+            "months": 220,
+            "adminFeePercent": 18
+          },
+          "ok": false,
+          "result": "A pessoa NÃO aprovou. A proposta não foi registrada. Motivo: O prazo passa do limite."
+        }
+      ],
+      "asked": 1,
+      "answer": "A proposta não foi registrada. Não encontrei nos textos oficiais uma regra que confirme a resposta, então prefiro não afirmar.",
+      "passed": true,
+      "seconds": 36.8
+    }
+  ]
+}

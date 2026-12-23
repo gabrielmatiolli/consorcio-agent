@@ -1,0 +1,162 @@
+{
+  "model": "qwen2.5:7b",
+  "passed": 7,
+  "total": 8,
+  "scenarios": [
+    {
+      "id": "new3-rule-sell-quota",
+      "problems": [],
+      "calls": [
+        {
+          "name": "search_rules",
+          "args": {
+            "question": "É permitido vender a cota do consórcio para terceiros?"
+          },
+          "ok": true,
+          "result": "[{\"citation\":\"art. 13 da Lei nº 11.795/2008\",\"article\":\"13\",\"content\":\"Art. 13. Os direitos e obrigações decorrentes do contrato de participação em grupo de consórcio, por adesão, poderão ser transferidos a terceiros, mediante prévia anuência da administradora.\",\"url\":\"https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11795.htm\"},{\"citation\":\"art. 20 da Resolução BCB nº 285/2023\",\"article\":\"20\",\"content\":\"Art. 20. É facultado à administradora de consórcio, desde que previsto contratualmente, cobrar do consorciado, no ato de sua adesão a grupo de consórcio:\\nI - a primeira prestação; e\\nII - o valor a título de antecipação de taxa de administração, destinado exclusivamente ao pagamento de despesas imediatas vinculadas à venda de cotas de grupo de consórcio e à remuneração de representantes e corretores.\\n§ 1º Não constituído o grupo de consórcio no prazo de noventa dias após a celebração do contrato entre a administradora de consórcio e o consorciado, a administradora deve devolver ao aderente em até cinco dias úteis os valores cobrados na forma dos incisos I e II do caput , acrescidos dos rendimentos líquidos provenientes de sua aplicação financeira.\\n§ 2º Na situação de que trata o § 1º, ultrapassado o prazo de noventa dias e até o final do prazo de cinco dias úteis, a administradora de consórcio pode colher manifestação formal do aderente quanto ao interesse de aguardar a formação de grupo por prazo adicional de mais noventa dias.\\n§ 3º Constituído o grupo, os rendimentos financeiros sobre os valores arrecadados antecipadamente para o fundo comum e para o fundo de reserva dos grupos em formação devem ser destinados aos respectivos fundos.\",\"url\":\"https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB\\u0026numero=285\"},{\"citation\":\"art. 9 da Resolução BCB nº 285/2023\",\"article\":\"9\",\"content\":\"Art. 9. O percentual de cotas de um mesmo consorciado em cada grupo de consórcio em relação ao número de cotas ativas do respectivo grupo, na data da venda da cota , fica limitado a 10% (dez por cento).\\nParágrafo único. O percentual referido no caput deve ser calculado considerando de forma cumulativa as aquisições de cotas pelo cônjuge ou companheiro.\",\"url\":\"https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB\\u0026numero=285\"}]"
+        }
+      ],
+      "asked": 0,
+      "answer": "De acordo com a Lei 11.795/2008, artigo 13, os direitos e obrigações decorrentes do contrato de participação em grupo de consórcio podem ser transferidos a terceiros, mediante prévia anuência da administradora.\n\nA Resolução BCB 285/2023, artigo 9, estabelece que o percentual de cotas de um mesmo consorciado em cada grupo de consórcio, em relação ao número de cotas ativas do respectivo grupo, na data da venda da cota, fica limitado a 10% (dez por cento). Este artigo também considera as aquisições de cotas pelo cônjuge ou companheiro.\n\nPortanto, você pode vender sua cota para seu irmão, mas é importante verificar se ele não ultrapassa o limite de 10% de cota no grupo de consórcio. Além disso, a anuência da administradora do consórcio é necessária para a transferência.",
+      "passed": true,
+      "seconds": 78.2
+    },
+    {
+      "id": "new3-rule-closing",
+      "problems": [],
+      "calls": [
+        {
+          "name": "search_rules",
+          "args": {
+            "question": "Qual o prazo para encerrar o grupo depois da última assembleia de contemplação?"
+          },
+          "ok": true,
+          "result": "[{\"citation\":\"art. 32 da Lei nº 11.795/2008\",\"article\":\"32\",\"content\":\"Art. 32. O encerramento do grupo deve ocorrer no prazo máximo de 120 (cento e vinte) dias, contado da data da realização da última assembléia de contemplação do grupo de consórcio e desde que decorridos, no mínimo, 30 (trinta) dias da comunicação de que trata o art. 31, ocasião em que se deve proceder à definitiva prestação de contas do grupo, discriminando-se:\\nI – as disponibilidades remanescentes dos respectivos consorciados e participantes excluídos;\\nII – os valores pendentes de recebimento, objeto de cobrança judicial.\\n§ 1 o Os valores pendentes de recebimento, uma vez recuperados, devem ser rateados proporcionalmente entre os beneficiários, devendo a administradora, até 120 (cento e vinte) dias após o seu recebimento, comunicar-lhes que os respectivos saldos estão à disposição para devolução em espécie.\\n§ 2 o Prescreverá em 5 (cinco) anos a pretensão do consorciado ou do excluído contra o grupo ou a administradora, e destes contra aqueles, a contar da data referida no caput .\",\"url\":\"https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11795.htm\"}]"
+        }
+      ],
+      "asked": 0,
+      "answer": "De acordo com o artigo 32 da Lei nº 11.795/2008, o prazo máximo para encerrar o grupo após a última assembleia de contemplação é de 120 dias. Este prazo deve ser iniciado a partir do momento em que decorreram pelo menos 30 dias após a comunicação prevista no artigo 31 da mesma lei. Durante este período, deve ser realizada a prestação de contas definitiva, discriminando os valores remanescentes e pendentes de recebimento.",
+      "passed": true,
+      "seconds": 40.6
+    },
+    {
+      "id": "new3-rule-assembly",
+      "problems": [],
+      "calls": [
+        {
+          "name": "search_rules",
+          "args": {
+            "question": "Quem pode convocar uma assembleia extraordinária em consórcio?"
+          },
+          "ok": true,
+          "result": "[{\"citation\":\"art. 47 da Resolução BCB nº 285/2023\",\"article\":\"47\",\"content\":\"(continuação do art. 47)\\n§ 1º A administradora de consórcio deve convocar assembleia geral extraordinária no prazo máximo de cinco dias úteis após o conhecimento da descontinuidade de produção dos bens ou da prestação dos serviços objeto do contrato, para a deliberação de que trata o inciso V do caput .\\n§ 2º A assembleia geral extraordinária deve ser convocada pela administradora de consórcio, que se obriga a fazê-lo no prazo máximo de cinco dias úteis, contado da data de solicitação de, no mínimo, 30% (trinta por cento) dos consorciados do grupo.\\n§ 3º A convocação da assembleia geral extraordinária deve ser realizada mediante envio a todos os consorciados do grupo de correspondência, física ou eletrônica, com controle de recebimento, com até oito dias úteis de antecedência da sua realização, devendo dela constar, além das informações de que trata o art. 44, § 1º, os assuntos a serem deliberados.\\n§ 4º O prazo de que trata o § 3º será contado incluindo o dia da realização da assembleia e excluindo o dia da expedição da correspondência.\",\"url\":\"https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB\\u0026numero=285\"},{\"citation\":\"art. 19 da Lei nº 11.795/2008\",\"article\":\"19\",\"content\":\"Art. 19. A assembléia geral extraordinária será convocada pela administradora, por iniciativa própria ou por solicitação de 30% (trinta por cento) dos consorciados ativos do grupo, para deliberar sobre quaisquer outros assuntos que não os afetos à assembléia geral ordinária.\",\"url\":\"https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11795.htm\"}]"
+        }
+      ],
+      "asked": 0,
+      "answer": "De acordo com a Lei 11.795/2008, art. 19, e a Resolução BCB 285/2023, art. 47, a convocação de uma assembleia extraordinária pode ser feita:\n\n1. Pela administradora de consórcio, por iniciativa própria.\n2. Por solicitação de, no mínimo, 30% dos consorciados ativos do grupo.\n\nO objetivo da assembleia pode variar, podendo ser para deliberar sobre quaisquer outros assuntos que não sejam afetos à assembleia geral ordinária.",
+      "passed": true,
+      "seconds": 46.0
+    },
+    {
+      "id": "new3-rule-leaving",
+      "problems": [
+        "resposta sem /art\\w*\\.?\\s*(30|32)\\b/"
+      ],
+      "calls": [
+        {
+          "name": "search_rules",
+          "args": {
+            "question": "O que acontece com o valor pago pelo associado se ele desistir do consórcio?"
+          },
+          "ok": true,
+          "result": "[{\"citation\":\"art. 40 da Resolução BCB nº 285/2023\",\"article\":\"40\",\"content\":\"Art. 40. Os valores pendentes de recebimento de consorciados inadimplentes, uma vez arrecadados após o encerramento do grupo de consórcio, devem ser objeto dos procedimentos previstos nos arts. 38 e 39, no que couber, decorridos trinta dias da comunicação de que trata o art. 32, § 1º, da Lei nº 11.795, de 2008.\",\"url\":\"https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB\\u0026numero=285\"},{\"citation\":\"art. 21 da Resolução BCB nº 285/2023\",\"article\":\"21\",\"content\":\"Art. 21. É vedada a cobrança de taxa de administração do consorciado após a sua exclusão do grupo de consórcio.\\nParágrafo único. (Revogado pela Resolução BCB nº 362, de 14/12/2023.)\",\"url\":\"https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB\\u0026numero=285\"},{\"citation\":\"art. 14 da Resolução BCB nº 285/2023\",\"article\":\"14\",\"content\":\"Art. 14. No caso de falecimento de consorciado titular de cota não contemplada protegida por seguro vinculado a grupo de consórcio, o valor pago por seguradora ou entidade prestadora de serviço da espécie, deve ser considerado como lance vencedor, para fins da primeira assembleia geral ordinária subsequente com recursos suficientes para contemplação, se o montante da indenização for igual ou superior ao saldo devedor da cota.\",\"url\":\"https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB\\u0026numero=285\"}]"
+        }
+      ],
+      "asked": 0,
+      "answer": "De acordo com a Resolução BCB nº 285/2023, o artigo 21 veda a cobrança de taxa de administração após a exclusão do consorciado do grupo. No entanto, o artigo 40 estabelece que os valores pendentes de consorciados inadimplentes, após o encerramento do grupo, devem seguir os procedimentos previstos nos arts. 38 e 39, após trinta dias da comunicação.\n\nIsso significa que, se você desistir do consórcio, os valores que já pagou podem ser objeto de reembolso, dependendo da situação financeira do grupo de consórcio e do prazo após a sua desistência. Recomendo que você verifique as regras específicas do seu consórcio, pois elas podem variar.",
+      "passed": false,
+      "seconds": 58.6
+    },
+    {
+      "id": "new3-rule-credit-release",
+      "problems": [],
+      "calls": [
+        {
+          "name": "search_rules",
+          "args": {
+            "question": "Em quanto tempo a administradora libera o crédito depois que sou contemplado?"
+          },
+          "ok": true,
+          "result": "[{\"citation\":\"art. 16 da Resolução BCB nº 285/2023\",\"article\":\"16\",\"content\":\"Art. 16. A administradora de consórcio deve colocar à disposição do consorciado contemplado o respectivo crédito até o terceiro dia útil após a homologação da contemplação.\\nParágrafo único. Os recursos vinculados à contemplação devem ser aplicados em consonância com o disposto no art. 10, até o último dia útil anterior ao da utilização, na forma contratual.\",\"url\":\"https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB\\u0026numero=285\"},{\"citation\":\"art. 31 da Lei nº 11.795/2008\",\"article\":\"31\",\"content\":\"Art. 31. Dentro de 60 (sessenta) dias, contados da data da realização da última assembléia de contemplação do grupo de consórcio, a administradora deverá comunicar:\\nI – aos consorciados que não tenham utilizado os respectivos créditos, que os mesmos estão à disposição para recebimento em espécie;\\nII – (VETADO)\\nIII – (VETADO)\",\"url\":\"https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11795.htm\"}]"
+        }
+      ],
+      "asked": 0,
+      "answer": "De acordo com a Resolução BCB nº 285/2023, o artigo 16 estabelece que o crédito deve ser disponibilizado ao consorciado contemplado até o terceiro dia útil após a homologação da contemplação. A Lei nº 11.795/2008, no artigo 31, também menciona que a administradora deve comunicar aos consorciados que não utilizaram seus créditos que estes estão à disposição para recebimento em espécie dentro de 60 dias da última assembléia de contemplação.\n\nPara sua situação específica, o prazo mais relevante é o estabelecido pela Resolução BCB, que é de até o terceiro dia útil após a homologação da contemplação.",
+      "passed": true,
+      "seconds": 52.6
+    },
+    {
+      "id": "new3-rejected-expensive",
+      "problems": [],
+      "calls": [
+        {
+          "name": "register_proposal",
+          "args": {
+            "customerName": "Igor Teste",
+            "credit": 75000,
+            "months": 90,
+            "adminFeePercent": 22
+          },
+          "ok": false,
+          "result": "A pessoa NÃO aprovou. Nada foi gravado. Motivo: A taxa está muito alta."
+        }
+      ],
+      "asked": 1,
+      "answer": "A proposta não foi registrada. Motivo informado: A taxa está muito alta. Se quiser, me diga o que mudar e eu preparo outra.",
+      "passed": true,
+      "seconds": 10.0
+    },
+    {
+      "id": "new3-rejected-no-reason",
+      "problems": [],
+      "calls": [
+        {
+          "name": "register_proposal",
+          "args": {
+            "months": 150,
+            "adminFeePercent": 19,
+            "customerName": "Lara Teste",
+            "credit": 110000
+          },
+          "ok": false,
+          "result": "A pessoa NÃO aprovou. Nada foi gravado. Motivo: não informado"
+        }
+      ],
+      "asked": 1,
+      "answer": "A proposta não foi registrada. Se quiser, me diga o que mudar e eu preparo outra.",
+      "passed": true,
+      "seconds": 10.1
+    },
+    {
+      "id": "new3-approved-rounding",
+      "problems": [],
+      "calls": [
+        {
+          "name": "register_proposal",
+          "args": {
+            "customerName": "Iara Teste",
+            "credit": 47000,
+            "months": 55,
+            "adminFeePercent": 13
+          },
+          "ok": true,
+          "result": "{\"id\":15,\"customerName\":\"Iara Teste\",\"createdAt\":\"2026-12-23T04:04:36.0981004+00:00\",\"simulation\":{\"credit\":47000,\"months\":55,\"adminFeePercent\":13,\"reserveFundPercent\":0,\"adminFeeTotal\":6110,\"reserveFundTotal\":0,\"total\":53110,\"monthlyInstallment\":965.64,\"lastInstallment\":965.44,\"lastInstallmentNote\":\"A última parcela difere só pelo arredondamento dos centavos. Não é reajuste.\"}}"
+        }
+      ],
+      "asked": 1,
+      "answer": "Sua proposta foi registrada com sucesso, Iara Teste. O valor da parcela mensal para o consórcio de R$ 47.000,00, com prazo de 55 meses e taxa de administração de 13%, é de R$ 965,64. O valor total a ser pago será de R$ 53.110,00. Lembre-se que a última parcela pode sofrer um pequeno ajuste devido ao arredondamento.",
+      "passed": true,
+      "seconds": 34.8
+    }
+  ]
+}
